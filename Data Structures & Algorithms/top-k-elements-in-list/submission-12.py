@@ -1,0 +1,12 @@
+class Solution:
+    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
+        seen = {}
+        a = 0
+        b = len(nums) - 1
+        while a <= b:
+            seen[nums[a]] = seen.get(nums[a], 0) + 1
+            seen[nums[b]] = seen.get(nums[b], 0) + 1
+            a += 1
+            b -= 1
+        
+        return sorted(seen, key=lambda x: seen[x], reverse=True)[:k]
